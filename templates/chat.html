@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Teximentis</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+      rel="stylesheet"
+      href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css"
+    />
+
+    <!-- Emojione CSS -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/emojione/2.2.7/assets/css/emojione.min.css"
+    />
+
+    <style>
+      body {
+        background: #39cccc;
+      }
+
+      nav a {
+        display: block;
+        color: white;
+        text-align: center;
+        padding: 14px 16px;
+        text-decoration: none;
+      }
+
+      nav a:hover {
+        background-color: #111;
+      }
+
+      #textvalue[contenteditable] {
+        border: 1px solid #111;
+        margin: 0.4em 0;
+        line-height: 1.2em;
+        min-height: 40px;
+        padding: 4px;
+        background-color: white;
+      }
+
+      .selectable-icons img {
+        cursor: pointer;
+        margin: 2px;
+        max-height: 1.4em;
+        max-width: 1.4em;
+      }
+
+      #messages {
+        background: #0074d9;
+        padding: 20px;
+        height: 300px;
+        overflow-y: auto;
+        list-style-type: none;
+      }
+
+      #messages li {
+        background: #7fdbff;
+        margin: 10px 0;
+        padding: 5px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div>
+      <nav>
+        <a href="/logout">Logout</a>
+      </nav>
+    </div>
+
+    <center>
+      <h3>Emoji Sentiment Chat</h3>
+
+      <!-- Editable box where emoji + sentence appear -->
+      <div id="textvalue" contenteditable="true"></div>
+
+      <!-- Emoji palette (you can add all your emojis here) -->
+      <div class="selectable-icons">
+  		<img src="/static/img/ace with tears of joy.png" alt="ace with tears of joy" />
+  		<img src="/static/img/angry face with horns.png" alt="angry face with horns" />
+  		<img src="/static/img/angry face.png" alt="angry face" />
+  		<img src="/static/img/anguished face.png" alt="anguished face" />
+  		<img src="/static/img/anxious face with sweat.png" alt="anxious face with sweat" />
+  		<img src="/static/img/astonished face.png" alt="astonished face" />
+  		<img src="/static/img/beaming face with smiling eyes.png" alt="beaming face with smiling eyes" />
+  		<img src="/static/img/confounded face.png" alt="confounded face" />
+  		<img src="/static/img/confused face.png" alt="confused face" />
+  		<img src="/static/img/crying face.png" alt="crying face" />
+ 	 	<img src="/static/img/disappointed face.png" alt="disappointed face" />
+  		<img src="/static/img/downcast face with sweat.png" alt="downcast face with sweat" />
+ 		<img src="/static/img/drooling face.png" alt="drooling face" />
+  		<img src="/static/img/expressionless face.png" alt="expressionless face" />
+  		<img src="/static/img/face blowing a kiss.png" alt="face blowing a kiss" />
+  		<img src="/static/img/face savoring food.png" alt="face savoring food" />
+  		<img src="/static/img/face screaming in fear.png" alt="face screaming in fear" />
+  		<img src="/static/img/face with hand over mouth.png" alt="face with hand over mouth" />
+  		<img src="/static/img/face with open mouth.png" alt="face with open mouth" />
+  		<img src="/static/img/face with raised eyebrow.png" alt="face with raised eyebrow" />
+  		<img src="/static/img/face with rolling eyes.png" alt="face with rolling eyes" />
+  		<img src="/static/img/face with steam from nose.png" alt="face with steam from nose" />
+  		<img src="/static/img/face with symbols on mouth.png" alt="face with symbols on mouth" />
+  		<img src="/static/img/face with tongue.png" alt="face with tongue" />
+  		<img src="/static/img/face without mouth.png" alt="face without mouth" />
+
+  <br />
+
+  		<img src="/static/img/fearful face.png" alt="fearful face" />
+  		<img src="/static/img/flushed face.png" alt="flushed face" />
+  		<img src="/static/img/frowning face with open mouth.png" alt="frowning face with open mouth" />
+  		<img src="/static/img/frowning face.png" alt="frowning face" />
+  		<img src="/static/img/grimacing face.png" alt="grimacing face" />
+  		<img src="/static/img/grinning face with big eyes.png" alt="grinning face with big eyes" />
+  		<img src="/static/img/grinning face with smiling eyes.png" alt="grinning face with smiling eyes" />
+		<img src="/static/img/grinning face with sweat.png" alt="grinning face with sweat" />
+		<img src="/static/img/grinning face.png" alt="grinning face" />
+		<img src="/static/img/grinning squinting face.png" alt="grinning squinting face" />
+		<img src="/static/img/hugging face.png" alt="hugging face" />
+		<img src="/static/img/hushed face.png" alt="hushed face" />
+		<img src="/static/img/kissing face with closed eyes.png" alt="kissing face with closed eyes" />
+		<img src="/static/img/kissing face with smiling eyes.png" alt="kissing face with smiling eyes" />
+		<img src="/static/img/kissing face.png" alt="kissing face" />
+		<img src="/static/img/loudly crying face.png" alt="loudly crying face" />
+		<img src="/static/img/lying face.png" alt="lying face" />
+		<img src="/static/img/money-mouth face.png" alt="money-mouth face" />
+		<img src="/static/img/neutral face.png" alt="neutral face" />
+		<img src="/static/img/pensive face.png" alt="pensive face" />
+		<img src="/static/img/persevering face.png" alt="persevering face" />
+		<img src="/static/img/pleading face.png" alt="pleading face" />
+		<img src="/static/img/pouting face.png" alt="pouting face" />
+		<img src="/static/img/relieved face.png" alt="relieved face" />
+		<img src="/static/img/rolling on the floor laughing.png" alt="rolling on the floor laughing" />
+
+		<br />
+
+		<img src="/static/img/sad but relieved face.png" alt="sad but relieved face" />
+		<img src="/static/img/shushing face.png" alt="shushing face" />
+		<img src="/static/img/sleeping face.png" alt="sleeping face" />
+		<img src="/static/img/sleepy face.png" alt="sleepy face" />
+		<img src="/static/img/slightly frowning face.png" alt="slightly frowning face" />
+		<img src="/static/img/slightly smiling face.png" alt="slightly smiling face" />
+		<img src="/static/img/smiling face with halo.png" alt="smiling face with halo" />
+		<img src="/static/img/smiling face with heart-eyes.png" alt="smiling face with heart-eyes" />
+		<img src="/static/img/smiling face with hearts.png" alt="smiling face with hearts" />
+		<img src="/static/img/smiling face with horns.png" alt="smiling face with horns" />
+		<img src="/static/img/smiling face with smiling eyes.png" alt="smiling face with smiling eyes" />
+		<img src="/static/img/smiling face.png" alt="smiling face" />
+		<img src="/static/img/smirking face.png" alt="smirking face" />
+		<img src="/static/img/squinting face with tongue.png" alt="squinting face with tongue" />
+		<img src="/static/img/star-struck.png" alt="star-struck" />
+		<img src="/static/img/thinking face.png" alt="thinking face" />
+		<img src="/static/img/tired face.png" alt="tired face" />
+		<img src="/static/img/unamused face.png" alt="unamused face" />
+		<img src="/static/img/upside-down face.png" alt="upside-down face" />
+		<img src="/static/img/weary face.png" alt="weary face" />
+		<img src="/static/img/winking face with tongue.png" alt="winking face with tongue" />
+		<img src="/static/img/winking face.png" alt="winking face" />
+		<img src="/static/img/worried face.png" alt="worried face" />
+		<img src="/static/img/zany face.png" alt="zany face" />
+		<img src="/static/img/zipper-mouth face.png" alt="zipper-mouth face" />
+
+		</div>
+
+      </div>
+
+      <br />
+
+      <button type="button" class="btn btn-primary" id="submit">
+        Submit
+      </button>
+    </center>
+
+    <div>
+      <ul id="messages"></ul>
+    </div>
+
+    <!-- jQuery -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.2.4/jquery.min.js"></script>
+
+    <!-- Socket.IO v4 (must match Flask-SocketIO protocol) -->
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+
+    <!-- Emojione JS -->
+    <script src="https://cdn.jsdelivr.net/emojione/2.2.7/lib/js/emojione.min.js"></script>
+
+    <!-- Bootstrap JS -->
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+
+    <script type="text/javascript">
+      $(document).ready(function () {
+        console.log("Document ready");
+
+        // Connect to same host/port that served this page
+        const socket = io();
+
+        socket.on("connect", function () {
+          console.log("Connected to Socket.IO server");
+        });
+
+        // Incoming messages from server
+        socket.on("message", function (msg) {
+          console.log("Received from server:", msg);
+          var output = emojione.toImage(msg);
+          $("#messages").append("<li>" + output + "</li>");
+          $("#messages").animate(
+            { scrollTop: $("#messages").prop("scrollHeight") },
+            500
+          );
+        });
+
+        // When emoji is clicked, add it into the editable box
+        $(".selectable-icons").on("click", "img", function () {
+          console.log("Emoji clicked");
+          var box = $("#textvalue");
+          box.append($(this).clone());
+          box.focus();
+        });
+
+        // When submit is clicked, send emoji + sentence
+        $("#submit").on("click", function () {
+          var ff = $("#textvalue").html();
+          console.log("Submit clicked, content:", ff);
+
+          if (!ff || ff.trim() === "") {
+            alert("Please choose an emoji and type a sentence.");
+            return;
+          }
+
+          socket.send(ff);
+        });
+      });
+    </script>
+  </body>
+</html>
